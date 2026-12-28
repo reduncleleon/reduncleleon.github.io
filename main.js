@@ -1,22 +1,4 @@
-const signal=document.querySelector('#signal')
-signal.setAttribute('preserveAspectRatio','none')
 const range=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
-const point=(x,t)=> {
-  const hill=(center,width)=>Math.exp(-(((x-center)/width)**2))
-  const y=240+95*t-155*hill(410+235*t,102)+66*hill(615+210*t,115)
-    -96*hill(80+195*t,107)+38*Math.sin(x/80+t*4)
-  return [x,y.toFixed(2)]
-}
-signal.innerHTML=`<defs><pattern id="dots" width="21" height="21" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1" fill="#459a9c" opacity=".21"/></pattern></defs>
-<path fill="url(#dots)" d="M0 0h760v430H0z"/>
-<g fill="none" stroke="#078f91">
-${range(56,i=>`<polyline opacity="${.29+.32*Math.sin(Math.PI*i/55)}" stroke-width=".85" points="${range(191,j=>point(j*4,i/55)+' ')}"/>`)}
-${range(86,i=>`<polyline opacity=".22" stroke-width=".75" points="${range(56,j=>point(i*10-j*1.6,j/55)+' ')}"/>`)}
-</g>`+[[284,.32],[440,.16],[536,.65],[656,.93],[370,.84],[721,.38]].map(([x,t])=>{
- const [,y]=point(x,t)
- return `<g transform="translate(${x} ${y})"><circle r="14" fill="#128f92" opacity=".13"/><circle r="5.5" fill="#00888a" stroke="white" stroke-width="2"/></g>`
-}).join('')
-
 const iot='IEEE Internet of Things Journal'
 const papers=[
  ['IEEE IoTJ',2026,'RespLoc: Static Device-Free Human Localization With Wi-Fi Respiration Signal','Jiancheng Chen, Weiping Ge, Renrui Tan, Sheng Chen, Xinyu Tong, Keqiu Li',iot,'10.1109/JIOT.2026.3690684'],
