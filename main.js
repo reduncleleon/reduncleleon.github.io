@@ -1,4 +1,3 @@
-const range=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
 const iot='IEEE Internet of Things Journal'
 const papers=[
  ['IEEE IoTJ',2026,'RespLoc: Static Device-Free Human Localization With Wi-Fi Respiration Signal','Jiancheng Chen, Weiping Ge, Renrui Tan, Sheng Chen, Xinyu Tong, Keqiu Li',iot,'10.1109/JIOT.2026.3690684'],
@@ -6,26 +5,14 @@ const papers=[
  ['IEEE TMC',2024,'NNE-Tracking: A Neural Network Enhanced Framework for Device-Free Wi-Fi Tracking','Xinyu Tong, Weiping Ge, Yichen Tian, Zijuan Liu, Xiulong Liu, Wenyu Qu','IEEE Transactions on Mobile Computing','10.1109/TMC.2024.3357569'],
  ['IEEE IoTJ',2023,'CrossTrack: Device-Free Cross-Link Tracking With Commodity Wi-Fi','Weiping Ge, Yichen Tian, Xiulong Liu, Xinyu Tong, Wenyu Qu, Zhenzhe Zhong, Haojie Chen',iot,'10.1109/JIOT.2023.3278286']
 ]
-function diagram(i){
- const node=(x,y)=>`<circle cx="${x}" cy="${y}" r="4" fill="currentColor" stroke="white" stroke-width="1.4"/>`
- const router=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M-13 -12Q0 -24 13 -12M-9 -8Q0 -16 9 -8M-5 -4Q0 -9 5 -4" stroke-width="2.3"/>${node(0,1)}</g>`
- const art=[
- `${router(32,70)}${router(188,70)}
- ${range(5,k=>`<ellipse cx="110" cy="70" rx="${72+k*4}" ry="${15+k*7}" opacity=".34"/>`)}
- <circle cx="110" cy="41" r="9" fill="#196573"/><path fill="#196573" d="M104 54q-10 2-10 14v16h6l2 32h6l2-27 2 27h6l2-32h6V68q0-12-10-14Z"/>
- <path stroke="white" stroke-width="2" d="M96 71h7l3-5 5 12 4-9 3 2h6"/>`,
- `<g stroke-width="4" stroke="#93b6c9"><path d="M25 52V22H95M124 22H195V114H140M25 77V114H110M69 22V56H96M145 22V68H166M77 86H120V65"/></g>
- <path stroke-width="2.5" stroke-dasharray="4 5" d="M43 43Q32 88 58 95T92 71Q110 67 117 47T134 71Q140 96 174 94"/>${node(43,43)}${node(92,71)}${node(174,94)}`,
- range(3,j=>range(4,k=>range(4,m=>`<path opacity=".42" d="M${38+j*48} ${25+k*26}L${86+j*48} ${25+m*26}"/>`)))+range(4,j=>range(4,k=>node(38+j*48,25+k*26))),
- `${range(6,k=>`<ellipse cx="110" cy="70" rx="87" ry="${5+k*5}" transform="rotate(${k%2?27:-27} 110 70)" opacity=".48"/>`)}
- ${node(33,31)}${node(187,31)}${node(33,109)}${node(187,109)}
- <path d="M63 117C119 103 83 45 150 21" stroke-dasharray="5 4" stroke-width="3"/>`
- ]
- return `<svg aria-hidden="true" class="diagram" viewBox="0 0 220 140" style="color:${i%2?'#316e9c;background:#eef4fa':'#008684'}" fill="none" stroke="currentColor" stroke-linecap="round">${range(11,k=>`<path opacity=".08" d="M${k*20} 0v140M0 ${k*20}h220"/>`)}${art[i]}</svg>`
+const rankings={
+ 'IEEE IoTJ':'<a class="rank cas" href="https://www.iikx.com/sci/technology/19389.html" title="CAS 2025 · Computer Science" data-zh="中科院二区">CAS Q2</a>',
+ 'ACM IMWUT':'<a class="rank" href="https://www.ccf.org.cn/Academic_Evaluation/HCIAndPC/zgjsjxhtjgjxshy/al/2017-04-25/592133.shtml">CCF A</a>',
+ 'IEEE TMC':'<a class="rank" href="https://www.ccf.org.cn/c/2017-03-13/586231.shtml">CCF A</a>'
 }
 document.querySelector('#list').innerHTML=papers.map(([venue,year,title,authors,journal,doi],i)=>`
-<article class="paper">${diagram(i)}<div>
-<div class="meta"><b title="${journal}">${venue}</b> ${year}</div>
+<article class="paper"><div>
+<div class="meta">${rankings[venue]}<b title="${journal}">${venue}</b> ${year}</div>
 <h3><a href="https://doi.org/${doi}">${title}</a></h3>
 <p>${authors.replace('Weiping Ge','<strong>Weiping Ge</strong>')}</p>
 <div class="actions"><a href="https://doi.org/${doi}"><svg viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M8 12h8M8 16h8"/></svg><span data-zh="论文">Paper</span></a>
