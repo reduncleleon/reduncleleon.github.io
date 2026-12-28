@@ -45,7 +45,7 @@ time{float:right;color:var(--link);font-size:14px;font-variant-numeric:tabular-n
 .meta,.actions{font-size:13px;gap:10px;color:var(--link)}
 .meta{margin-bottom:5px}
 .rank{background:#d9ceff;color:#302360;border-radius:4px;font:bold 11px/20px Arial;padding:0 8px}
-.rank.cas{background:#bfd9ff;color:#1c3765}
+.rank.sci{background:#bfd9ff;color:#1c3765}
 .actions{position:absolute;right:0;top:13px;gap:16px}
 .actions a{gap:4px}
 .actions svg{width:15px}
@@ -74,3 +74,11 @@ h1{font-size:clamp(21px,5.8vw,26px)}h1 span{font-size:14px;display:block;margin-
 .actions{position:static;margin-top:6px}#awards article{grid-template-columns:60px 1fr;gap:8px}}
 @media(max-height:560px){aside{position:static}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}
+
+.school{align-items:center}
+.school>div{flex:1}
+.seal{display:block;border-radius:50%;overflow:hidden;flex:none;background:#243967}
+.seal img{object-fit:cover}
+.tju img{object-position:left;padding:0;transform:translate(11.9%,-1%) scale(1.14);clip-path:circle(39.5% at 39.6% 51%)}
+.jlu img{padding:4px;background:white}
+.school h3 a{color:var(--link)}

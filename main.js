@@ -6,7 +6,7 @@ const papers=[
  ['IEEE IoTJ',2023,'CrossTrack: Device-Free Cross-Link Tracking With Commodity Wi-Fi','Weiping Ge, Yichen Tian, Xiulong Liu, Xinyu Tong, Wenyu Qu, Zhenzhe Zhong, Haojie Chen',iot,'10.1109/JIOT.2023.3278286']
 ]
 const rankings={
- 'IEEE IoTJ':'<a class="rank cas" href="https://www.iikx.com/sci/technology/19389.html" title="CAS 2025 · Computer Science" data-zh="中科院二区">CAS Q2</a>',
+ 'IEEE IoTJ':'<span class="rank sci">SCI</span>',
  'ACM IMWUT':'<a class="rank" href="https://www.ccf.org.cn/Academic_Evaluation/HCIAndPC/zgjsjxhtjgjxshy/al/2017-04-25/592133.shtml">CCF A</a>',
  'IEEE TMC':'<a class="rank" href="https://www.ccf.org.cn/c/2017-03-13/586231.shtml">CCF A</a>'
 }
