@@ -46,3 +46,13 @@ function highlight(){
 }
 addEventListener('scroll',highlight,{passive:true})
 highlight()
+
+
+if (!CSS.supports('animation-timeline: scroll()')) {
+  const updateTint = () => {
+    const root = document.documentElement;
+    root.style.setProperty('--tint', scrollY / Math.max(1,root.scrollHeight - innerHeight));
+  };
+  addEventListener('scroll', updateTint, {passive:true});
+  new ResizeObserver(updateTint).observe(document.documentElement);
+}
